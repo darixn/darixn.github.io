@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Darian Garcia — IT Systems Engineer</title>
-    <meta name="description" content="Darian Garcia — IT Systems Engineer & Security-Focused Mac Admin. Jamf, Intune, Okta, Terraform.">
+    <title>Darian Garcia — IT Systems Engineer, AI &amp; Security</title>
+    <meta name="description" content="Darian Garcia — IT Systems Engineer focused on AI and security, plus automation and endpoint management.">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -38,8 +38,8 @@
                     <span class="command">whoami</span>
                 </div>
                 <div class="terminal-output">
-                    <h1 class="typewriter">Darian Garcia</h1>
-                    <p class="subtitle">IT Systems Engineer | Security-Focused Mac Admin</p>
+                    <h1>Darian Garcia</h1>
+                    <p class="subtitle"><span id="role">IT Systems Engineer | AI &amp; Security</span><span class="cursor">█</span></p>
                 </div>
 
                 <div class="command-line">
@@ -48,21 +48,54 @@
                 </div>
                 <div class="terminal-output">
                     <p class="description">
-                        Security-conscious IT Systems Engineer with 8+ years of experience architecting endpoint and identity workflows
-                        for high-growth, high-compliance environments. Specialized in Jamf, Intune, Okta, and infrastructure-as-code
-                        to enforce DISA, NIST, and FedRAMP-aligned security baselines.
+                        IT Systems Engineer with a main focus on AI and security: implementing and governing AI, hardening
+                        environments, automating the repetitive work, and managing endpoints. 8+ years in IT, much of it in
+                        high-compliance environments.
                     </p>
                 </div>
 
                 <div class="command-line">
                     <span class="prompt">$</span>
                     <span class="command">ls -la ./portfolio</span>
-                    <span class="cursor">█</span>
                 </div>
 
                 <div class="cta-buttons">
-                    <a href="#connect" class="btn btn-primary">Get In Touch</a>
-                    <a href="about.html" class="btn btn-secondary">Learn More</a>
+                    <a href="#focus" class="btn btn-primary">What I Do</a>
+                    <a href="#connect" class="btn btn-secondary">Get In Touch</a>
+                </div>
+
+                <div class="shell">
+                    <div class="shell-log" id="shell-log" aria-live="polite">Type <b>help</b> and press Enter.</div>
+                    <form class="shell-form" id="shell-form">
+                        <span class="prompt">$</span>
+                        <input class="shell-input" id="shell-input" aria-label="Terminal command" autocomplete="off" autocapitalize="off" spellcheck="false">
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Focus areas -->
+    <section class="section" id="focus">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">What I Do</h2>
+            <p class="section-subtitle animate-on-scroll">AI and security first, backed by automation and endpoint work</p>
+            <div class="card-grid card-grid--four">
+                <div class="card animate-on-scroll">
+                    <div class="card-header"><span class="card-icon">🧠</span><h3>AI Implementation</h3></div>
+                    <p>Scoping use cases, configuring tools with the right access and guardrails, and deploying them so people actually use them.</p>
+                </div>
+                <div class="card animate-on-scroll">
+                    <div class="card-header"><span class="card-icon">⚖️</span><h3>AI Compliance &amp; Regulation</h3></div>
+                    <p>Lining up AI use with the rules that apply to it, with the policies, controls, and documentation to show for it.</p>
+                </div>
+                <div class="card animate-on-scroll">
+                    <div class="card-header"><span class="card-icon">🛡️</span><h3>Security</h3></div>
+                    <p>Hardening systems and identity to DISA STIG, NIST, and FedRAMP-aligned baselines, with Okta and Zero Trust.</p>
+                </div>
+                <div class="card animate-on-scroll">
+                    <div class="card-header"><span class="card-icon">⚙️</span><h3>Automation &amp; Endpoints</h3></div>
+                    <p>Managing fleets with Jamf and Intune, and automating the busywork with Python, Bash, and Terraform.</p>
                 </div>
             </div>
         </div>
@@ -72,7 +105,7 @@
     <section class="section section--alt">
         <div class="container">
             <h2 class="section-title animate-on-scroll">D.Log Entries</h2>
-            <p class="section-subtitle animate-on-scroll">Thoughts on security, automation, and systems engineering</p>
+            <p class="section-subtitle animate-on-scroll">Thoughts on AI, security, automation, and systems engineering</p>
 
             <div class="card-grid">
                 <!--
@@ -156,7 +189,7 @@
 
                         <div class="contact-item animate-on-scroll">
                             <div class="command-prompt">Location</div>
-                            <span style="color: var(--terminal-fg);">Charleston, SC (Remote/Relocation OK)</span>
+                            <span style="color: var(--terminal-fg);">New Mexico (Remote)</span>
                         </div>
 
                         <div class="contact-item animate-on-scroll">
@@ -173,11 +206,6 @@
                             <div class="command-prompt">Clearance</div>
                             <span style="color: var(--terminal-success);">Eligible for US Government Security Clearance</span>
                         </div>
-
-                        <div class="contact-item animate-on-scroll">
-                            <div class="command-prompt">Availability</div>
-                            <span style="color: var(--terminal-warning);">Available for Contract/FTE Opportunities</span>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -187,25 +215,11 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p>© 2026 Darian Garcia — IT Systems Engineer. All rights reserved.</p>
+            <p>© 2026 Darian Garcia — IT Systems Engineer, AI &amp; Security. All rights reserved.</p>
         </div>
     </footer>
 
     <script src="assets/js/main.js"></script>
-    <script>
-        // Hero typing effect
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                const h1 = document.querySelector('.hero h1');
-                if (!h1) return;
-                const text = 'Darian Garcia';
-                h1.innerHTML = '';
-                let i = 0;
-                (function type() {
-                    if (i < text.length) { h1.innerHTML += text.charAt(i++); setTimeout(type, 100); }
-                })();
-            }, 1000);
-        });
-    </script>
+    <script src="assets/js/home.js"></script>
 </body>
 </html>

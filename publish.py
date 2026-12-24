@@ -166,7 +166,7 @@ def generate_post_html(meta, markdown_body):
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p>© 2026 Darian Garcia — IT Systems Engineer. All rights reserved.</p>
+            <p>© 2026 Darian Garcia — IT Systems Engineer, AI &amp; Security. All rights reserved.</p>
         </div>
     </footer>
 

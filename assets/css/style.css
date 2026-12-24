@@ -1,28 +1,28 @@
 /* ============================================================
    darian@security — Shared Stylesheet
-   Solarized Dark Terminal Theme
+   Tokyo Night Terminal Theme
    ============================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
 
 /* ---- CSS Custom Properties ---- */
 :root {
-    --base03: #002b36;
-    --base02: #073642;
-    --base01: #586e75;
-    --base00: #657b83;
-    --base0: #839496;
-    --base1: #93a1a1;
+    --base03: #1a1b26;
+    --base02: #1f2335;
+    --base01: #7a85b8;
+    --base00: #9aa5ce;
+    --base0: #c0caf5;
+    --base1: #e4e9ff;
     --base2: #eee8d5;
     --base3: #fdf6e3;
-    --yellow: #b58900;
-    --orange: #cb4b16;
-    --red: #dc322f;
-    --magenta: #d33682;
-    --violet: #6c71c4;
-    --blue: #268bd2;
-    --cyan: #2aa198;
-    --green: #859900;
+    --yellow: #e0af68;
+    --orange: #ff9e64;
+    --red: #f7768e;
+    --magenta: #bb9af7;
+    --violet: #9d7cd8;
+    --blue: #7dcfff;
+    --cyan: #7aa2f7;
+    --green: #9ece6a;
 
     --terminal-bg: var(--base03);
     --terminal-fg: var(--base0);
@@ -114,7 +114,7 @@ img { max-width: 100%; height: auto; }
     position: fixed;
     top: 0;
     width: 100%;
-    background: rgba(0, 43, 54, 0.95);
+    background: rgba(26, 27, 38, 0.95);
     backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--terminal-border);
     z-index: 1000;
@@ -234,7 +234,7 @@ img { max-width: 100%; height: auto; }
     background: var(--cyan);
     border-color: var(--cyan);
     transform: translateY(-2px);
-    box-shadow: 0 4px 20px rgba(42, 161, 152, 0.3);
+    box-shadow: 0 4px 20px rgba(122, 162, 247, 0.3);
 }
 
 .btn-secondary {
@@ -313,7 +313,7 @@ img { max-width: 100%; height: auto; }
 .card:hover {
     transform: translateY(-3px);
     border-color: var(--terminal-accent);
-    box-shadow: 0 10px 30px rgba(42, 161, 152, 0.2);
+    box-shadow: 0 10px 30px rgba(122, 162, 247, 0.2);
 }
 
 .card-header {
@@ -442,7 +442,7 @@ img { max-width: 100%; height: auto; }
 .blog-card:hover {
     transform: translateY(-3px);
     border-color: var(--terminal-accent);
-    box-shadow: 0 10px 30px rgba(42, 161, 152, 0.2);
+    box-shadow: 0 10px 30px rgba(122, 162, 247, 0.2);
 }
 
 .blog-card-header { padding: 1.5rem 2rem 0; }
@@ -669,7 +669,7 @@ img { max-width: 100%; height: auto; }
     color: var(--terminal-fg);
 }
 .blog-post-body tr:hover td {
-    background: rgba(42, 161, 152, 0.05);
+    background: rgba(122, 162, 247, 0.05);
 }
 
 /* Blog post images */
@@ -844,3 +844,118 @@ img { max-width: 100%; height: auto; }
     .blog-post-page { padding: 80px 1rem 60px; }
     .blog-post-content { padding: 1.5rem; }
 }
+
+/* ============================================================
+   Signs of life
+   ============================================================ */
+
+/* Drifting glow + grid behind everything */
+body { isolation: isolate; }
+body::before, body::after {
+    content: ''; position: fixed; inset: -20vmax; z-index: -1; pointer-events: none;
+}
+body::before {
+    background:
+        radial-gradient(38vmax 38vmax at 20% 25%, rgba(122,162,247,0.20), transparent 70%),
+        radial-gradient(34vmax 34vmax at 82% 30%, rgba(125,207,255,0.18), transparent 70%),
+        radial-gradient(36vmax 36vmax at 55% 85%, rgba(187,154,247,0.13), transparent 70%);
+    animation: drift 22s ease-in-out infinite alternate;
+}
+body::after {
+    background-image:
+        linear-gradient(rgba(192,202,245,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(192,202,245,0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+}
+@keyframes drift {
+    from { transform: translate3d(-4vmax, -2vmax, 0) scale(1); }
+    to   { transform: translate3d(5vmax, 3vmax, 0) scale(1.12); }
+}
+
+.section--alt { background: rgba(31,35,53,0.6); }
+.page-header, .footer { background: transparent; }
+.header { background: rgba(22,22,30,0.8); }
+
+/* Windows: lit edge and soft glow */
+.terminal-window {
+    border: 1px solid rgba(122,162,247,0.25);
+    box-shadow: 0 20px 60px var(--terminal-shadow), 0 0 50px rgba(122,162,247,0.10);
+}
+.terminal-header { background: linear-gradient(135deg, #24283b, #2f354f); }
+.terminal-title { color: var(--base0); }
+
+/* Name and headings */
+.hero h1, .section-title {
+    background: linear-gradient(100deg, var(--cyan), var(--blue), var(--magenta), var(--green), var(--cyan));
+    background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    animation: shimmer 9s linear infinite;
+}
+.hero h1 { font-size: clamp(2.2rem, 7vw, 4.2rem); line-height: 1.15; }
+.section-title { width: fit-content; }
+@keyframes shimmer { to { background-position: -300% 0; } }
+
+/* Reveal once, then let hover transforms work */
+.animate-on-scroll { opacity: 1; animation: fadeInUp 0.6s ease backwards; }
+
+/* Cursor-following spotlight on cards */
+.card, .blog-card, .skill-category, .contact-item {
+    background-image: radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px),
+        rgba(122,162,247,0.14), transparent 70%);
+}
+.card:hover, .blog-card:hover, .skill-category:hover, .contact-item:hover {
+    transform: translateY(-5px);
+}
+.btn-primary { box-shadow: 0 0 24px rgba(122,162,247,0.35); }
+
+/* Interactive prompt */
+.shell { margin-top: 2rem; border-top: 1px dashed rgba(192,202,245,0.2); padding-top: 1.25rem; }
+.shell-log { max-height: 220px; overflow-y: auto; font-size: 0.88rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.shell-log a { color: var(--cyan); }
+.shell-form { display: flex; align-items: center; }
+.shell-input {
+    flex: 1; min-width: 0; background: none; border: 0; outline: 0;
+    font: inherit; font-size: 1rem; color: var(--base1); caret-color: var(--cyan);
+}
+.shell-form:focus-within .prompt { text-shadow: 0 0 10px var(--green); }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+}
+
+/* ---- tmux-style status bar ---- */
+body { padding-bottom: 28px; }
+.tmux {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 28px; z-index: 900;
+    display: flex; align-items: center; gap: 1rem; padding-right: 0.75rem;
+    background: #16161e; border-top: 1px solid #2f354f; font-size: 0.75rem; white-space: nowrap;
+}
+.tmux a { color: var(--base0); text-decoration: none; }
+.tmux a.current { color: var(--cyan); font-weight: 700; }
+.tmux-session { align-self: stretch; display: flex; align-items: center; padding: 0 0.75rem; background: var(--green); color: #16161e; font-weight: 700; }
+.tmux-clock { margin-left: auto; color: var(--magenta); }
+@media (max-width: 480px) { .tmux { gap: 0.6rem; } .tmux-session { display: none; } .tmux > a:first-of-type { margin-left: 0.75rem; } }
+
+/* ---- Boot sequence ---- */
+.boot {
+    position: fixed; inset: 0; z-index: 2000; padding: 2rem; overflow: hidden;
+    background: #16161e; color: var(--base0); font-size: 0.85rem; white-space: pre-wrap;
+    cursor: pointer; transition: opacity 0.35s ease;
+}
+.boot b { color: var(--green); }
+.boot.done { opacity: 0; pointer-events: none; }
+
+/* Same-size tiles across every row */
+.card-grid--equal { grid-auto-rows: 1fr; }
+@media (max-width: 768px) { .card-grid--equal { grid-auto-rows: auto; } }
+
+/* Four focus tiles: one row, stepping down to 2x2 and then a single column */
+.card-grid--four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.card-grid--four .card { padding: 1.5rem 1.1rem; }
+.card-grid--four .card-header { flex-direction: column; align-items: flex-start; }
+.card-grid--four h3 { font-size: 1.05rem; }
+.card-grid--four p { font-size: 0.85rem; margin-bottom: 0; }
+@media (max-width: 899px) { .card-grid--four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .card-grid--four { grid-template-columns: 1fr; } }
