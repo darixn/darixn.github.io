@@ -959,3 +959,8 @@ body { padding-bottom: 28px; }
 .card-grid--four p { font-size: 0.85rem; margin-bottom: 0; }
 @media (max-width: 899px) { .card-grid--four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .card-grid--four { grid-template-columns: 1fr; } }
+
+/* Project cards: links pinned to the bottom so both line up */
+#projects .card { display: flex; flex-direction: column; }
+#projects .card p { margin-bottom: 1.25rem; }
+.project-links { display: flex; gap: 1.5rem; margin-top: auto; padding-top: 1.25rem; }
