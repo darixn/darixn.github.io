@@ -2,58 +2,51 @@
 title: Focus Tiles
 date: 2026-12-24
 tags: macos, productivity, open source
-excerpt: Set your desk up once. Stop rebuilding it every few hours.
+excerpt: A few hours in, my desk looked nothing like how I set it up.
 ---
 
 # d.log's Focus Tiles
 
-If you work across a few different modes in a day, you know the pain. You set up your screen just right for reading, then you have to switch to code, then tickets show up. A few hours in, your desktop looks nothing like how you wanted it to look, and you're dragging windows around again.
+A few hours in, my desk looked nothing like how I set it up.
 
-I wanted a few setups I could jump between: a reading space with zero distractions, one for my coding workflows and one for general ticketing. So I built Focus Tiles.
+I'd get the screen just right for a reading project. Zero distractions. Then I'd need to code. Then tickets. Every time I switched, I was rebuilding the whole layout.
 
-Focus Tiles is a free, open source macOS menu bar app that launches your apps and puts every window back where it belongs.
+I wanted to set it up once and swap between them. Rectangle, AeroSpace, Moom, dotfiles. I wanted snapping and saved workspaces in the same app. None of them did all of it.
+
+So I built one.
 
 ![Focus Tiles layouts, shown with sample data](focus-tiles-layouts.png)
 
-## What I Tried First
+## How it works
 
-There are a lot of great window managers out there, and I got a lot of inspiration from them. I tried Rectangle, AeroSpace and Moom, and I messed with my dotfiles trying to get the configuration I wanted. None of it gave me everything I wanted in one application: snapping, saved workspaces and the shortcuts I was after.
+You set up your windows, save that as a layout, and get it back with a click or a shortcut. The other layouts' apps get hidden so you're not looking at Jira while you're trying to read.
 
-## What It Does
+It snaps into halves, thirds, quarters. Remembers your setup per monitor too. And it can dim everything else for timed focus sessions.
 
-- **Layouts:** capture the windows on screen, then restore them in one click or with a shortcut
-- **Desktops:** switching layouts hides the other layouts' apps
-- **Snapping:** halves, thirds, quarters and more, by shortcut or by dragging
-- **Monitors:** a separate arrangement for each monitor setup
-- **Focus:** dim other windows and run timed sessions
-- **App rules:** send an app's new windows to the same spot
-
-My favorite part is swapping between presets. Since building it I keep fine-tuning mine until I'm absolutely satisfied, and it's been a joy to work with.
+Swapping between presets is my favorite part.
 
 ![Snapping shortcuts](focus-tiles-snapping.png)
 
-## Yes, I Vibe Coded It
+## I vibe coded it
 
-I'm pretty open about this: I used vibe coding, and AI did a lot of the developing. I brought a lot of the ideas, did a lot of the hands-on testing and reviewed a lot of the code. I also learned things I didn't know before, which has been phenomenal.
+AI did a lot of the developing. I brought the ideas, did all the testing hands on and reviewed the code. Trust but verify.
 
-## What Broke
+I learned things I didn't know before, which has been phenomenal.
 
-A lot of things broke along the way. The big one was undocking. My display would go from the ultrawide to the laptop screen and things would fall apart. It's better now: I can keep separate profiles for the laptop and the ultrawide and configure each one. I'm still working on it.
+## What broke
+
+Undocking. Going from my ultrawide to my laptop screen changed the resolution and broke things. It's better now. I can keep separate profiles for the laptop and the ultrawide. Still dealing with it.
 
 ![Monitor settings](focus-tiles-monitors.png)
 
-## Known Bug
+Also, there's a bug with two monitors. If you set up a preset on monitor A, then another on monitor B that uses the same app, it gets pulled from A to B. Working on a fix.
 
-This isn't a perfect application. It's very much a work in progress.
+## "Why not just use Rectangle?"
 
-Right now, with two monitors connected, it can mix them up. Say you set up a preset on monitor A, then set up another on monitor B that uses the same app. If that app is already open on monitor A, it gets pulled over to monitor B. I'm working on a fix.
+Rectangle is good. I wanted my workspaces saved too, in the same app. That's why this exists.
 
-## Who It's For
+It's not done. But it works.
 
-If you want complete control of your desktop, this is for you.
-
-You build it from source (the steps are on the website), so you'll need macOS 14 or later, the Swift toolchain and a code signing certificate (a free Apple Development one works). The app asks for Accessibility permission so it can move windows. It makes no network calls and has no telemetry.
+You build it from source. macOS 14 or later, Swift toolchain and a code signing certificate (a free Apple Development one works). It needs Accessibility permission to move windows. No network calls, no telemetry.
 
 [Website](https://darixn.github.io/focus-tiles/) | [GitHub](https://github.com/darixn/focus-tiles)
-
-> Set your desk up once, then get back to work.
